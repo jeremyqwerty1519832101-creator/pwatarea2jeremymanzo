@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrusel de Imágenes - Práctica 2</title>
+    <style>
+        /* Aquí va el CSS para ponerlo guapo */
+        body { 
+            font-family: Arial, sans-serif; 
+            display: flex; 
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center; 
+            height: 100vh; 
+            background-color: #1e272e; 
+            margin: 0; 
+            color: white;
+        }
+        h1 { margin-bottom: 20px; }
+        
+        .carrusel { 
+            position: relative; 
+            width: 700px; 
+            max-width: 90%;
+            border-radius: 12px; 
+            overflow: hidden; 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.5); 
+        }
+        
+        .carrusel img { 
+            width: 100%; 
+            height: 450px; 
+            object-fit: cover; 
+            display: block; 
+            transition: opacity 0.5s ease-in-out;
+        }
+        
+        /* Estilos de los botones de flecha */
+        .flecha { 
+            position: absolute; 
+            top: 50%; 
+            transform: translateY(-50%); 
+            background: rgba(0,0,0,0.6); 
+            color: white; 
+            border: none; 
+            font-size: 28px; 
+            padding: 10px 20px; 
+            cursor: pointer; 
+            border-radius: 8px; 
+            transition: background 0.3s; 
+        }
+        
+        .flecha:hover { background: rgba(0,0,0,0.9); }
+        .izq { left: 15px; }
+        .der { right: 15px; }
+    </style>
+</head>
+<body>
+
+    <h1>Mi Carrusel de Imágenes</h1>
+
+    <div class="carrusel">
+        <!-- Imagen que va a ir cambiando -->
+        <img id="imagen-carrusel" src="https://picsum.photos/id/10/800/500" alt="Paisaje">
+        
+        <!-- Botones para avanzar y retroceder -->
+        <button class="flecha izq" onclick="mover(-1)">&#10094;</button>
+        <button class="flecha der" onclick="mover(1)">&#10095;</button>
+    </div>
+
+    <script>
+        // Aquí va el JavaScript (Lógica)
+        const imagenes = [
+            "https://picsum.photos/id/10/800/500", // Bosque
+            "https://picsum.photos/id/13/800/500", // Playa
+            "https://picsum.photos/id/16/800/500", // Montañas
+            "https://picsum.photos/id/29/800/500"  // Montañas nevadas
+        ];
+        
+        let indice = 0;
+        const imgElement = document.getElementById("imagen-carrusel");
+
+        // Función para cambiar la imagen con los botones
+        function mover(paso) {
+            indice += paso;
+            // Si llega al final, vuelve al inicio
+            if (indice >= imagenes.length) indice = 0;
+            // Si retrocede antes del inicio, va a la última
+            if (indice < 0) indice = imagenes.length - 1;
+            
+            imgElement.src = imagenes[indice];
+        }
+
+        // Timer para que cambie automáticamente cada 3 segundos (como pide la Tarea 2)
+        setInterval(() => {
+            mover(1);
+        }, 3000); 
+    </script>
+
+</body>
+</html>

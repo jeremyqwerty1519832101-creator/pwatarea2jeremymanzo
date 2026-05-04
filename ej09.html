@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 9 - Cuenta Regresiva</title>
+    <style>
+        body { font-family: 'Courier New', Courier, monospace; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background-color: #1abc9c; margin: 0; color: white; }
+        .reloj-contenedor { background: rgba(0,0,0,0.2); padding: 30px; border-radius: 15px; text-align: center; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        #tiempo { font-size: 60px; font-weight: bold; margin: 20px 0; letter-spacing: 5px; }
+        .btn-volver { margin-top: 30px; background-color: #34495e; padding: 10px 20px; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px;}
+        .btn-volver:hover { background-color: #2c3e50; }
+    </style>
+</head>
+<body>
+
+    <div class="reloj-contenedor">
+        <h2>La bomba explota en:</h2>
+        <div id="tiempo">01:00</div>
+    </div>
+
+    <button class="btn-volver" onclick="window.location.href='index.html'">Volver al Menú</button>
+
+    <script>
+        let tiempoRestante = 60; // 60 segundos
+        const elementoTiempo = document.getElementById('tiempo');
+
+        const intervalo = setInterval(() => {
+            tiempoRestante--;
+            
+            let minutos = Math.floor(tiempoRestante / 60);
+            let segundos = tiempoRestante % 60;
+            
+            // Ponerle un 0 adelante si es menor a 10
+            if(minutos < 10) minutos = "0" + minutos;
+            if(segundos < 10) segundos = "0" + segundos;
+            
+            elementoTiempo.textContent = `${minutos}:${segundos}`;
+
+            if (tiempoRestante <= 0) {
+                clearInterval(intervalo);
+                elementoTiempo.textContent = "¡BOOM!";
+                elementoTiempo.style.color = "#e74c3c";
+            }
+        }, 1000); // Se repite cada 1000 milisegundos (1 segundo)
+    </script>
+</body>
+</html>

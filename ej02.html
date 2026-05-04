@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 2 - Calculadora</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background-color: #2c3e50; color: white; margin: 0; }
+        .calculadora { background-color: #34495e; padding: 20px; border-radius: 10px; box-shadow: 0px 0px 15px rgba(0,0,0,0.5); width: 250px; }
+        #pantalla { width: 100%; height: 40px; font-size: 24px; text-align: right; margin-bottom: 10px; border-radius: 5px; border: none; padding: 5px; box-sizing: border-box; background-color: #ecf0f1; }
+        .botones { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+        button { padding: 15px; font-size: 18px; cursor: pointer; border: none; border-radius: 5px; background-color: #ecf0f1; transition: 0.2s; }
+        button:hover { background-color: #bdc3c7; }
+        .operador { background-color: #e67e22; color: white; }
+        .operador:hover { background-color: #d35400; }
+        .btn-volver { margin-top: 20px; background-color: #e74c3c; padding: 10px 20px; color: white; border: none; border-radius: 5px; cursor: pointer; text-decoration: none;}
+        .btn-volver:hover { background-color: #c0392b; }
+    </style>
+</head>
+<body>
+    <h2>Calculadora</h2>
+    <div class="calculadora">
+        <!-- Campo de entrada de texto para resultados -->
+        <input type="text" id="pantalla" disabled>
+        
+        <div class="botones">
+            <button onclick="limpiar()">C</button>
+            <button onclick="agregar('/')" class="operador">/</button>
+            <button onclick="agregar('*')" class="operador">*</button>
+            <button onclick="agregar('-')" class="operador">-</button>
+            
+            <button onclick="agregar('7')">7</button>
+            <button onclick="agregar('8')">8</button>
+            <button onclick="agregar('9')">9</button>
+            <button onclick="agregar('+')" class="operador" style="grid-row: span 2; height: 100%;">+</button>
+            
+            <button onclick="agregar('4')">4</button>
+            <button onclick="agregar('5')">5</button>
+            <button onclick="agregar('6')">6</button>
+            
+            <button onclick="agregar('1')">1</button>
+            <button onclick="agregar('2')">2</button>
+            <button onclick="agregar('3')">3</button>
+            <button onclick="calcular()" class="operador" style="grid-row: span 2; height: 100%;">=</button>
+            
+            <button onclick="agregar('0')" style="grid-column: span 2;">0</button>
+            <button onclick="agregar('.')">.</button>
+        </div>
+    </div>
+    
+    <button class="btn-volver" onclick="window.location.href='index.html'">Volver al Menú</button>
+
+    <script>
+        // Lógica en JavaScript para los cálculos
+        function agregar(valor) {
+            document.getElementById('pantalla').value += valor;
+        }
+        function limpiar() {
+            document.getElementById('pantalla').value = '';
+        }
+        function calcular() {
+            try {
+                // eval() procesa la cadena de texto y hace la matemática sola
+                let resultado = eval(document.getElementById('pantalla').value);
+                document.getElementById('pantalla').value = resultado;
+            } catch(e) {
+                document.getElementById('pantalla').value = 'Error';
+            }
+        }
+    </script>
+</body>
+</html>

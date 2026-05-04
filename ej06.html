@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 6 - Lista de Tareas</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; padding-top: 50px; background-color: #f39c12; margin: 0; }
+        .contenedor { background: white; padding: 30px; border-radius: 10px; width: 350px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+        h2 { text-align: center; margin-top: 0; }
+        .entrada { display: flex; margin-bottom: 20px; }
+        input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px 0 0 5px; }
+        .btn-agregar { padding: 10px 15px; background: #2980b9; color: white; border: none; border-radius: 0 5px 5px 0; cursor: pointer; }
+        ul { list-style: none; padding: 0; margin: 0; }
+        li { display: flex; justify-content: space-between; padding: 10px; background: #ecf0f1; margin-bottom: 8px; border-radius: 5px; align-items: center; }
+        .btn-borrar { background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
+        .btn-volver { margin-top: 30px; background-color: #333; padding: 10px 20px; color: white; border: none; border-radius: 5px; cursor: pointer;}
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+        <h2>Mis Tareas</h2>
+        <div class="entrada">
+            <input type="text" id="nuevaTarea" placeholder="Escribe una tarea nueva...">
+            <button class="btn-agregar" onclick="agregarTarea()">Agregar</button>
+        </div>
+        <ul id="listaTareas">
+            <!-- Las tareas van a aparecer aquí -->
+        </ul>
+    </div>
+
+    <button class="btn-volver" onclick="window.location.href='index.html'">Volver al Menú</button>
+
+    <script>
+        function agregarTarea() {
+            const input = document.getElementById('nuevaTarea');
+            const textoTarea = input.value.trim();
+
+            if (textoTarea !== "") {
+                const lista = document.getElementById('listaTareas');
+                const li = document.createElement('li');
+                
+                li.innerHTML = `
+                    <span>${textoTarea}</span>
+                    <button class="btn-borrar" onclick="borrarTarea(this)">X</button>
+                `;
+                
+                lista.appendChild(li);
+                input.value = ""; // Limpiar el input
+            } else {
+                alert("Ñaño, escribe algo antes de agregar la tarea.");
+            }
+        }
+
+        function borrarTarea(boton) {
+            // Elimina el elemento 'li' que contiene el botón
+            boton.parentElement.remove();
+        }
+    </script>
+</body>
+</html>

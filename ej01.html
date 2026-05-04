@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 1 - Cambio de Estilo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f4f4f9;
+        }
+        #caja-magica {
+            width: 300px;
+            height: 200px;
+            background-color: #3498db;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            transition: all 0.5s ease; /* Transición suave */
+            margin-bottom: 30px;
+        }
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+            background-color: #2c3e50;
+            color: white;
+            transition: background 0.3s;
+        }
+        button:hover { background-color: #1a252f; }
+        .btn-volver { margin-top: 20px; background-color: #e74c3c; }
+    </style>
+</head>
+<body>
+
+    <div id="caja-magica">¡Soy de color azul!</div>
+
+    <button onclick="cambiarColor()">Cambiar Color</button>
+
+    <br>
+    <button class="btn-volver" onclick="window.location.href='index.html'">Volver al Menú</button>
+
+    <script>
+        function cambiarColor() {
+            const caja = document.getElementById('caja-magica');
+            
+            // Genera colores aleatorios
+            const r = Math.floor(Math.random() * 256);
+            const g = Math.floor(Math.random() * 256);
+            const b = Math.floor(Math.random() * 256);
+            
+            caja.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+            caja.innerText = "¡Cambié de color!";
+            
+            // También le cambiamos un poco la forma para que sea más visual
+            caja.style.borderRadius = Math.floor(Math.random() * 50) + "px";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 10 - Quiz</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; padding-top: 50px; background-color: #9b59b6; margin: 0; color: #333; }
+        .quiz-contenedor { background: white; padding: 30px; border-radius: 10px; width: 400px; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+        .pregunta { margin-bottom: 20px; font-weight: bold; }
+        .opciones label { display: block; margin-bottom: 10px; cursor: pointer; }
+        .btn-enviar { width: 100%; padding: 10px; background: #8e44ad; color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; margin-top: 20px;}
+        .btn-enviar:hover { background: #732d91; }
+        #resultado { margin-top: 20px; font-size: 18px; font-weight: bold; text-align: center; }
+        .btn-volver { margin-top: 30px; background-color: #333; padding: 10px 20px; color: white; border: none; border-radius: 5px; cursor: pointer;}
+    </style>
+</head>
+<body>
+
+    <div class="quiz-contenedor">
+        <h2 style="text-align: center;">Mini Quiz Web</h2>
+        
+        <form id="quizFormulario">
+            <div class="pregunta">1. ¿Qué lenguaje define la estructura de una web?</div>
+            <div class="opciones">
+                <label><input type="radio" name="p1" value="a"> CSS</label>
+                <label><input type="radio" name="p1" value="b"> HTML</label>
+                <label><input type="radio" name="p1" value="c"> Python</label>
+            </div>
+
+            <div class="pregunta">2. ¿Qué significa CSS?</div>
+            <div class="opciones">
+                <label><input type="radio" name="p2" value="a"> Cascading Style Sheets</label>
+                <label><input type="radio" name="p2" value="b"> Computer Style System</label>
+                <label><input type="radio" name="p2" value="c"> Creative Style Sheets</label>
+            </div>
+
+            <button type="button" class="btn-enviar" onclick="evaluarQuiz()">Verificar Respuestas</button>
+        </form>
+
+        <div id="resultado"></div>
+    </div>
+
+    <button class="btn-volver" onclick="window.location.href='index.html'">Volver al Menú</button>
+
+    <script>
+        function evaluarQuiz() {
+            let puntaje = 0;
+            const form = document.getElementById('quizFormulario');
+            
+            // Evaluamos la pregunta 1 (Correcta: b)
+            if (form.p1.value === 'b') puntaje++;
+            
+            // Evaluamos la pregunta 2 (Correcta: a)
+            if (form.p2.value === 'a') puntaje++;
+
+            const resultadoDiv = document.getElementById('resultado');
+            resultadoDiv.innerHTML = `Sacaste ${puntaje} de 2 correctas.`;
+            
+            if(puntaje === 2) {
+                resultadoDiv.style.color = "#27ae60";
+                resultadoDiv.innerHTML += " ¡Puntaje perfecto!";
+            } else {
+                resultadoDiv.style.color = "#e74c3c";
+            }
+        }
+    </script>
+</body>
+</html>

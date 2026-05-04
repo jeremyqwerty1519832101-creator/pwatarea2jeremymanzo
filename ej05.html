@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ejercicio 5 - Validación</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; background-color: #f9f9f9; }
+        form { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); width: 300px; display: flex; flex-direction: column; }
+        input { margin-bottom: 15px; padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
+        button { padding: 10px; background-color: #27ae60; color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #2ecc71; }
+        #mensaje { margin-top: 15px; font-weight: bold; text-align: center; }
+        .error { color: #e74c3c; }
+        .exito { color: #27ae60; }
+        .btn-volver { margin-top: 20px; background-color: #e74c3c; padding: 10px 20px; color: white; border: none; border-radius: 5px; cursor: pointer;}
+    </style>
+</head>
+<body>
+
+    <form id="miFormulario">
+        <h2>Registro</h2>
+        <input type="text" id="nombre" placeholder="Ingresa tu nombre">
+        <input type="email" id="correo" placeholder="Ingresa tu correo">
+        <input type="password" id="clave" placeholder="Ingresa tu contraseña">
+        <button type="submit">Enviar Formulario</button>
+        <div id="mensaje"></div>
+    </form>
+
+    <button class="btn-volver" onclick="window.location.href='index.html'">Volver al Menú</button>
+
+    <script>
+        document.getElementById('miFormulario').addEventListener('submit', function(evento) {
+            evento.preventDefault(); // Evita que la página se recargue
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const clave = document.getElementById('clave').value.trim();
+            const divMensaje = document.getElementById('mensaje');
+
+            if (nombre === '' || correo === '' || clave === '') {
+                divMensaje.textContent = '❌ Todos los campos son obligatorios.';
+                divMensaje.className = 'error';
+            } else {
+                divMensaje.textContent = '✅ ¡Formulario enviado con éxito!';
+                divMensaje.className = 'exito';
+                // Limpia el formulario
+                document.getElementById('miFormulario').reset();
+            }
+        });
+    </script>
+</body>
+</html>
